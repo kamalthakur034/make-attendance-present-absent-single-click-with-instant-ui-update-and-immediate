@@ -1,0 +1,118 @@
+{
+  "kind": "build_request",
+  "title": "Make Attendance Present/Absent single-click with instant UI update and immediate save (no refresh)",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Update the Attendance marking UX so that tapping Present/Absent updates the UI immediately on the first click (optimistic update) and then saves to the backend in the background, without requiring any page refresh.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "recent-15",
+          "recent-16",
+          "recent-17"
+        ],
+        "quotes": [
+          "Abhi ye slow kam kar raha hai ... process fast karo aur single click main present absent manne",
+          "ha turant UI update aur backend main bhi instantly save ho jaye",
+          "ha dikha de"
+        ]
+      },
+      "acceptanceCriteria": [
+        "On the Attendance page, tapping Present or Absent for a student immediately changes that student’s button state in the UI within the same tick/interaction (no extra click needed).",
+        "If the backend save fails, the UI rolls back to the previous attendance state and shows an English error toast/message.",
+        "While a save is in-flight for a student, that student’s attendance controls are disabled (or clearly locked) to prevent double submits, but the optimistic state remains visible.",
+        "After the backend response succeeds, the UI remains consistent with the stored backend value without requiring a manual refresh."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Refactor Attendance page data flow to use React Query query caching for the selected (date, className, section) attendance dataset, so that mutations update/invalidate the correct cached query and the roster always renders from the latest cached state.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "recent-15",
+          "recent-16",
+          "recent-17"
+        ],
+        "quotes": [
+          "Page ko dubra refresh karna padta hai",
+          "ha turant UI update aur backend main bhi instantly save ho jaye",
+          "ha dikha de"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Attendance records for a selected (date, className, section) are stored in a stable React Query cache key and are not only held in local component state.",
+        "Marking attendance updates the cached attendance data for the same (date, className, section) immediately (optimistic cache update) and then reconciles after the backend call completes.",
+        "Changing filters (class/section/date) reliably shows the correct attendance state without requiring a manual page refresh.",
+        "The attendance query cache is invalidated/refetched only for the relevant (date, className, section) key after a successful save (no unnecessary full-app refetch)."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Ensure the backend attendance save API behaves in an idempotent, overwrite-safe way for repeated saves of the same (date, className, section, studentRollNumber) key, so rapid taps or retries do not require multiple clicks to ‘take effect’.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "recent-15",
+          "recent-16"
+        ],
+        "quotes": [
+          "present ya absent par bar bar click karne ke baad click maanta hai",
+          "ha turant UI update aur backend main bhi instantly save ho jaye"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Calling the attendance save method multiple times with the same (date, className, section, studentRollNumber) updates the stored `present` value deterministically to the latest call.",
+        "The API does not require any additional ‘confirm’ call or page refresh for the new value to be returned by the read API.",
+        "The read API for attendance by (date, className, section) returns the updated record after a successful save."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Address the user request to keep the deployed app available without draft expiry by updating the deployment target/configuration to a persistent (non-expiring) deployment mode if supported by the platform; otherwise, add an English in-app explanation of the limitation and the recommended operational workaround.",
+      "target": "unknown",
+      "source": {
+        "messageIds": [
+          "recent-5",
+          "recent-10"
+        ],
+        "quotes": [
+          "Draft version permanent kar do",
+          "Rebuild version and draft version permanent kar do jisse iski speed fast ho jaye"
+        ]
+      },
+      "acceptanceCriteria": [
+        "If the platform supports non-expiring deployments via configuration, the app is deployed in that mode and remains accessible after the normal draft expiry window.",
+        "If platform-level permanence is not supported from within the app repo, the UI displays a clear English explanation of the limitation and what the user should do to keep access (without adding new authentication providers)."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not edit any files under frontend/src/components/ui (compose these components only).",
+    "Do not modify frontend immutable paths: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx.",
+    "Backend must remain a single Motoko actor in backend/main.mo; add backend/migration.mo only if a state schema change is required."
+  ],
+  "nonGoals": [
+    "Do not add real-time features such as WebSockets or live presence.",
+    "Do not introduce any external database or third-party backend services.",
+    "Do not change the attendance feature scope beyond making it faster/reliable (no new report types or new messaging channels)."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [
+      "Use English for any user-facing text introduced by these changes."
+    ],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

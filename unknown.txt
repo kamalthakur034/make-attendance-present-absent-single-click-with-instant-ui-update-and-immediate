@@ -1,0 +1,10 @@
+Building backend canisters.
+Running "dfx build" command.
+Step 1/2. Building canisters using dfx.
+Building canisters in debug mode.
+Verifying the backend dependencies are within the playground's supported dependencies.
+Backend dependencies are within the supported playground dependencies.
+Building canisters using default build command ("dfx build").
+ERROR: Invalid dictionary.
+Key "&#x60;" is not a valid /extensions/backendMotokoCompatible property name. It should start with a letter and contain only alphanumeric characters and spaces.
+If you believe this is a bug and get stuck, report it at https://github.com/dfinity/vscode-ic-playground/issues/new?labels=error&template=bug_report.yml.

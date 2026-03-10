@@ -1,0 +1,66 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-update-the-attendance-marking-ux-so-that-tapping-present-absent-updates-the-ui-immediately-on-the-first-click-optimistic-update-and-then-saves-to-the-backend-in-the-background-without-requiring-any-page-refresh",
+      "featureTitle": "Update the Attendance marking UX so that tapping Present/Absent updates the UI immediately on the first click (optimistic update) and then saves to the backend in the background, without requiring any page refresh.",
+      "files": [
+        "frontend/src/components/attendance/AttendanceRoster.tsx",
+        "frontend/src/hooks/useQueries.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-refactor-attendance-page-data-flow-to-use-react-query-query-caching-for-the-selected-date-classname-section-attendance-dataset-so-that-mutations-update-invalidate-the-correct-cached-query-and-the-roster-always-renders-from-the-latest-cached-state",
+      "featureTitle": "Refactor Attendance page data flow to use React Query query caching for the selected (date, className, section) attendance dataset, so that mutations update/invalidate the correct cached query and the roster always renders from the latest cached state.",
+      "files": [
+        "frontend/src/hooks/useQueries.ts",
+        "frontend/src/pages/AttendancePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-address-the-user-request-to-keep-the-deployed-app-available-without-draft-expiry-by-updating-the-deployment-target-configuration-to-a-persistent-non-expiring-deployment-mode-if-supported-by-the-platform-otherwise-add-an-english-in-app-explanation-of-the-limitation-and-the-recommended-operational-workaround",
+      "featureTitle": "Address the user request to keep the deployed app available without draft expiry by updating the deployment target/configuration to a persistent (non-expiring) deployment mode if supported by the platform; otherwise, add an English in-app explanation of the limitation and the recommended operational workaround.",
+      "files": [
+        "frontend/src/components/deployment/DraftPermanenceNotice.tsx",
+        "frontend/src/i18n/translations.ts",
+        "frontend/src/pages/DashboardPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

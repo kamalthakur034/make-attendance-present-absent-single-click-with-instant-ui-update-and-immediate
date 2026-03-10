@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Project now includes improving deployment availability (prevent draft expiry) and optimizing the Attendance page so Present/Absent works reliably on a single click with instant UI update and immediate backend save (no refresh).",
+  "architectural_notes": [
+    "Attendance page should update Present/Absent state optimistically in UI and persist to backend immediately without requiring page refresh."
+  ],
+  "known_issues": [
+    "Attendance page Present/Absent clicks are slow/unreliable; often requires multiple clicks or manual page refresh to register."
+  ],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-update-the-attendance-marking-ux-so-that-tapping-present-absent-updates-the-ui-immediately-on-the-first-click-optimistic-update-and-then-saves-to-the-backend-in-the-background-without-requiring-any-page-refresh",
+      "title": "Update the Attendance marking UX so that tapping Present/Absent updates the UI immediately on the first click (optimistic update) and then saves to the backend in the background, without requiring any page refresh.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-refactor-attendance-page-data-flow-to-use-react-query-query-caching-for-the-selected-date-classname-section-attendance-dataset-so-that-mutations-update-invalidate-the-correct-cached-query-and-the-roster-always-renders-from-the-latest-cached-state",
+      "title": "Refactor Attendance page data flow to use React Query query caching for the selected (date, className, section) attendance dataset, so that mutations update/invalidate the correct cached query and the roster always renders from the latest cached state.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-address-the-user-request-to-keep-the-deployed-app-available-without-draft-expiry-by-updating-the-deployment-target-configuration-to-a-persistent-non-expiring-deployment-mode-if-supported-by-the-platform-otherwise-add-an-english-in-app-explanation-of-the-limitation-and-the-recommended-operational-workaround",
+      "title": "Address the user request to keep the deployed app available without draft expiry by updating the deployment target/configuration to a persistent (non-expiring) deployment mode if supported by the platform; otherwise, add an English in-app explanation of the limitation and the recommended operational workaround.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Make draft version permanent / prevent draft app from expiring",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Rebuild/redeploy to improve app speed/performance",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Optimize Attendance page: Present/Absent should work on single click with instant UI update and immediate backend save, no page refresh needed",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Ensure the backend attendance save API behaves in an idempotent, overwrite-safe way for repeated saves of the same (date, className, section, studentRollNumber) key, so rapid taps or retries do not require multiple clicks to ‘take effect’.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Make Attendance Present/Absent single-click with instant UI update and immediate save (no refresh)",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
